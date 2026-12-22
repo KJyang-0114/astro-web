@@ -1,5 +1,6 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import Porcelain from "../components/portfolio/Porcelain.astro";
 import { person } from "../data/person";
 const beliefs = [
   [
@@ -32,7 +33,7 @@ const jsonLd = {
   description="我是楊凱捷（KJyang），就讀鶯歌工商資訊科。從 HTML 自學到 Python、Web 與 AI 整合，這裡記錄我的學習方式、公開作品與遠端開發經歷。"
   jsonLd={jsonLd}
 >
-  <div class="about-page">
+  <div class="about-page"><Porcelain forms="about" label="可以轉動的青花瓷器" class="page-vessel" />
     <span class="micro">ABOUT THE BUILDER</span><h1>
       先開始做。<br />再學會<span>負責。</span>
     </h1><div class="about-grid">

@@ -1,5 +1,6 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import Porcelain from "../components/portfolio/Porcelain.astro";
 import { person } from "../data/person";
 
 const jsonLd = {
@@ -113,7 +114,7 @@ const guidelines = [
   title="AI 入門筆記｜人工智慧概念、應用與限制 — KJyang"
   description="楊凱捷（KJyang）的 AI 入門筆記：AI 的基礎概念、能做什麼、有哪些限制、常見迷思、發展歷程與未來方向。先理解工具怎麼運作，再練習核對與使用。"
   jsonLd={jsonLd}
-  ><div class="ai-page">
+  ><div class="ai-page"><Porcelain forms="ai" label="可以轉動的青花瓷器" class="page-vessel" />
     <header class="page-heading">
       <span class="micro">LEARNING NOTES / AI</span><h1>
         理解工具，<br />才知道怎麼用。

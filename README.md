@@ -35,6 +35,7 @@ Studio 是楊凱捷一個人接案，幫小店做網站與預約系統。北部�
 src/pages/           網站路由
 src/pages/studio/    Studio 頁面與 Demo
 src/pages/en/        英文履歷與英文作品頁
+src/pages/book/      立體書版（/book），元件、樣式與程式在 src/book/，資料和青花版共用
 src/data/            服務、案例、文章與 SEO 結構化內容
 src/components/      Navigation、layout、footer 與共用元件
 public/              品牌、圖片與靜態產品檔案
@@ -215,7 +216,7 @@ Studio 與四個中文產業 Demo 另採暖色編輯式設計；產品頁與既�
 - `/contact`：個人交流管道與 Studio 服務入口。
 - `/en/projects/[slug]`：作品的英文版，目前只有 SYNK ATELIER。要替另一個作品加英文版，在 `src/data/projects.ts` 該作品的 `en` 欄位填英文標題、說明、`sections` 和 `gallery`（作品本身要有 `sections`），路由 `src/pages/en/projects/[slug].astro` 會自動產生頁面，網站地圖和 llms 清單也會帶上。中英文頁用 hreflang 互相指向，頁面有語言切換連結。新頁面要在 `src/data/lastmod.mjs` 補日期，並在 `scripts/verify-site.mjs` 加檢查。
 
-主要內容集中在 `src/data/projects.ts`，樣式位於 `src/styles/design-system.css`、`portfolio.css` 與 `exhibits.css`。
+主要內容集中在 `src/data/projects.ts`，樣式位於 `src/styles/base.css` 與 `theme.css`。立體書版在 `/book`：頁面 `src/pages/book/`，其他都在 `src/book/`，樣式是 `src/book/styles/theme.css`；站內連結由 `src/middleware.ts` 加上 `/book`，整版 noindex。直接寫在頁面檔裡的文字（首頁、關於、AI 筆記等）兩版要一起改。
 個人站元件放在 `src/components/portfolio/`，不與原 Studio 的外觀元件共用。
 Three.js 模組於線稿接近可視範圍時載入；支援系統減少動態、暫停、離屏停止與 WebGL 失敗時的 SVG 替代。
 2048 互動僅示範合併規則，不執行訓練模型。

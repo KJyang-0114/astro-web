@@ -80,6 +80,29 @@ for (const route of routes) {
   ))
     JSON.parse(json);
 }
+// 立體書版（/book）：每一頁都在、不進搜尋引擎、站內連結留在 /book，並有回到青花版同一頁的連結。
+const personalPath = /^\/(?:(?:en\/)?(?:projects|resume)(?:\/|$)|(?:about|now|ai|contact|play)\/?$|$)/;
+for (const route of routes) {
+  const at = `/book${route === "/" ? "" : route}`;
+  const html = readFileSync(fileFor(at), "utf8");
+  assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${at}: single H1`);
+  assert.equal((html.match(/<main(?:\s|>)/g) || []).length, 1, `${at}: single main`);
+  assert.match(html, /<meta name="robots" content="noindex,follow"/, `${at}: noindex`);
+  assert.doesNotMatch(html, /design-review|localhost|127\.0\.0\.1/, `${at}: no draft copy`);
+  for (const [tag, url] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]+)"[^>]*>/g)) {
+    if (/^(?:mailto:|tel:|data:|#)/.test(url)) continue;
+    const path = resolveLocal(url, at);
+    if (!path) continue;
+    assert.ok(existsSync(join(root, path)) || existsSync(join(root, path, "index.html")), `${at}: missing local asset/link ${url}`);
+    if (tag.startsWith("<a") && url.startsWith("/") && personalPath.test(path)) {
+      assert.ok(tag.includes("data-out"), `${at}: link leaves the book: ${url}`);
+      assert.equal(path, route, `${at}: way back`);
+    }
+  }
+  assert.ok(html.includes("data-out"), `${at}: link back`);
+  const twin = readFileSync(fileFor(route), "utf8");
+  assert.ok(twin.includes(`href="${at}"`), `${route}: link to the book`);
+}
 const home = readFileSync(fileFor("/"), "utf8");
 const now = readFileSync(fileFor("/now"), "utf8");
 assert.ok(now.includes("https://open.spotify.com/embed/playlist/6LGXc0Cq1rXXgqUaPcxgxg"));

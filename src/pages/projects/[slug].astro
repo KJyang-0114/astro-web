@@ -2,6 +2,7 @@
 import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
 import { projects } from "../../data/projects";
 import { projectFlows } from "../../data/project-flows";
+import Porcelain from "../../components/portfolio/Porcelain.astro";
 import ProjectFlow from "../../components/portfolio/ProjectFlow.astro";
 import ProjectStory from "../../components/portfolio/ProjectStory.astro";
 import { person } from "../../data/person";
@@ -63,7 +64,7 @@ const jsonLd = {
   alternates={project.en ? [["zh-Hant", canonical], ["en", `https://kjyang0114.dev/en/projects/${project.slug}`], ["x-default", canonical]] : undefined}
   >{project.sections ? <ProjectStory project={project} /> : <article class="project-page">
     <nav class="project-breadcrumbs" aria-label="所在位置"><a href="/">首頁</a><span aria-hidden="true">/</span><a href="/projects">作品</a><span aria-hidden="true">/</span><span aria-current="page">{project.title}</span></nav>
-    <header class="project-header">
+    <header class="project-header"><Porcelain forms={project.slug} label={`${project.title}：可以轉動與彩繪的青花瓷器`} tools /><div class="project-head-text">
       <span class="micro">{project.category} / {project.status}</span><h1>
         {project.title}
       </h1><p>{project.lead}</p><div class="project-tags">
@@ -88,7 +89,7 @@ const jsonLd = {
           )
         }
       </div>
-    </header><div class="project-story">
+    </div></header><div class="project-story">
       <section>
         <h2>從什麼問題開始</h2><p>{project.description}</p><h2>
           做了哪些事
@@ -132,7 +133,3 @@ const jsonLd = {
       ><span>有相關想法，來聊聊。</span><b>↗</b></a>
 </article>}</PortfolioLayout
 >
-<style>
-  .project-breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 24px; }
-  .project-breadcrumbs a:hover { color: var(--accent); }
-</style>

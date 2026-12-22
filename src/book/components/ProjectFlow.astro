@@ -1,0 +1,21 @@
+---
+import type { FlowNode } from "../../data/project-flows";
+interface Props { nodes: FlowNode[]; slug: string }
+const { nodes, slug } = Astro.props;
+---
+<div class="project-flow" data-project-flow>
+  <p class="flow-hint">點開一站，看它做什麼，以及需要注意的地方。</p>
+  <ol>
+    {nodes.map((node, index) => (
+      <li>
+        <details name={`flow-${slug}`} open={index === 0}>
+          <summary><span class="flow-index">{String(index + 1).padStart(2, "0")}</span><span>{node.title}</span><span class="flow-plus" aria-hidden="true">＋</span></summary>
+          <div class="flow-explanation">
+            <p>{node.purpose}</p>
+            <dl><div><dt>產出</dt><dd>{node.output}</dd></div><div><dt>需要留意</dt><dd>{node.boundary}</dd></div></dl>
+          </div>
+        </details>
+      </li>
+    ))}
+  </ol>
+</div>

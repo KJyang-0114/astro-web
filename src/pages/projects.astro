@@ -1,5 +1,6 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import Porcelain from "../components/portfolio/Porcelain.astro";
 import WireArt from "../components/portfolio/WireArt.astro";
 import { projects } from "../data/projects";
 import { person } from "../data/person";
@@ -40,7 +41,7 @@ const groups = [
       </h1><p>
         我是楊凱捷 / KJyang。這些是我在鶯歌工商資訊科就學期間，課外持續開發的作品。打開看看怎麼運作，以及還在探索的部分。
       </p>
-    </div><div class="work-layout">
+    </div><div class="shelf"><Porcelain forms={projects.map((p) => p.slug).join(",")} label="十件作品，十只青花瓷器。左右拖曳或用方向鍵瀏覽，點一只打開作品。" /><p class="shelf-name" aria-hidden="true"></p></div><div class="work-layout">
       <aside>
         <div class="filter-head">
           <span>篩選作品</span><button id="clear" type="button"
@@ -136,6 +137,20 @@ const groups = [
       ...document.querySelectorAll<HTMLInputElement>("[data-filter]"),
     ];
     const rows = [...document.querySelectorAll<HTMLElement>(".work-row")];
+    // 架上的瓷器和清單是同一份作品：點瓷器打開那一列，滑過時顯示名稱。
+    const shelf = document.querySelector<HTMLElement>("[data-porcelain]");
+    const nameTag = document.querySelector<HTMLElement>(".shelf-name");
+    const rowOf = (event: Event) => rows.find((row) => row.id === (event as CustomEvent<string>).detail);
+    shelf?.addEventListener("vesselhover", (event) => {
+      if (nameTag) nameTag.textContent = rowOf(event)?.querySelector("h2")?.textContent ?? "";
+      rows.forEach((row) => row.classList.toggle("is-hot", row === rowOf(event)));
+    });
+    shelf?.addEventListener("vesselpick", (event) => {
+      const row = rowOf(event);
+      if (!(row instanceof HTMLDetailsElement)) return;
+      row.open = true;
+      row.scrollIntoView({ block: "center" });
+    });
     const update = () => {
       const selected = (key: string) =>
         inputs
@@ -151,6 +166,7 @@ const groups = [
         );
         if (!row.hidden) count++;
       });
+      shelf?.dispatchEvent(new CustomEvent("vesselfilter", { detail: rows.filter((row) => !row.hidden).map((row) => row.id) }));
       document.querySelector(".result-count")!.textContent =
         `顯示 ${count} / ${rows.length} 件作品`;
       document.querySelector<HTMLElement>(".empty")!.hidden = count !== 0;

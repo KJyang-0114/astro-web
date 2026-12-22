@@ -1,0 +1,17 @@
+---
+interface Props { title: string; url: string; note?: string }
+const { title, url, note } = Astro.props;
+const parsed = new URL(url);
+const match = parsed.pathname.match(/^\/(?:intl-[a-z-]+\/)?playlist\/([A-Za-z0-9]{22})\/?$/);
+if (parsed.protocol !== "https:" || parsed.hostname !== "open.spotify.com" || !match) {
+  throw new Error("SpotifyPlaylist requires a public open.spotify.com/playlist link.");
+}
+const canonical = `https://open.spotify.com/playlist/${match[1]}`;
+const embed = `https://open.spotify.com/embed/playlist/${match[1]}?utm_source=generator&theme=0`;
+---
+<article class="spotify-playlist">
+  <span class="playlist-label">SELECTED PLAYLIST / SPOTIFY</span>
+  <header><h3>{title}</h3><a href={canonical} target="_blank" rel="noopener noreferrer">在 Spotify 開啟 ↗</a></header>
+  {note && <p>{note}</p>}
+  <iframe src={embed} title={`${title} — Spotify 歌單播放器`} width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</article>

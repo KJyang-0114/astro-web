@@ -1,0 +1,19 @@
+---
+// 立體書：換頁時同一個元素會留著（transition:persist）。scenes 是跨頁名稱（src/book/scripts/paper/scenes）。沒有 JS 或 WebGL 時改放同一個場景的靜態照片（public/popup）。
+interface Props { scenes: string; label: string; class?: string; en?: boolean }
+const { scenes, label, class: extra, en = false } = Astro.props;
+const first = scenes.split(",")[0];
+const many = scenes.includes(",");
+---
+<div class:list={["popup", extra]} data-popup={scenes} transition:persist="book">
+  <canvas tabindex="0" role="img" aria-label={label}></canvas>
+  <div class="popup-frame" aria-hidden="true"><picture><source media="(prefers-color-scheme:dark)" srcset={`/popup/${first}-night.webp`} /><img src={`/popup/${first}.webp`} alt="" width="1200" height="800" fetchpriority="high" /></picture></div>
+  <div class="popup-tools">
+    {many && <><button type="button" data-turn="-1" aria-label="上一個跨頁">←</button><button type="button" data-turn="1">翻頁 →</button></>}
+    <button type="button" data-reset>{en ? "Reset" : "還原"}</button>
+    <button class="motion-toggle" type="button" aria-pressed="false">{en ? "Pause motion Ⅱ" : "暫停動效 Ⅱ"}</button>
+  </div>
+</div>
+<script>
+  import "../scripts/paper/popup";
+</script>

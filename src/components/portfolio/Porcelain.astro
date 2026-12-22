@@ -1,0 +1,14 @@
+---
+interface Props { forms: string; label: string; tools?: boolean; pause?: boolean; en?: boolean; class?: string }
+const { forms, label, tools = false, pause = true, en = false, class: cls } = Astro.props;
+---
+<div class:list={["porcelain", cls]} data-porcelain={forms} data-mode="spin">
+  <canvas role="img" tabindex="0" aria-label={label}></canvas>
+  {(tools || pause) && <div class="porcelain-tools">
+    {tools && <div role="group" aria-label="把玩方式"><button type="button" data-vessel-mode="spin" aria-pressed="true">轉</button><button type="button" data-vessel-mode="paint" aria-pressed="false">畫</button><button type="button" data-vessel-mode="shape" aria-pressed="false">拉坯</button><button type="button" data-vessel-reset>還原</button></div>}
+    {pause && <button class="motion-toggle" type="button" aria-pressed="false" data-pause={en ? "Pause motion Ⅱ" : "暫停動效 Ⅱ"} data-play={en ? "Play motion ▷" : "播放動效 ▷"}>{en ? "Pause motion Ⅱ" : "暫停動效 Ⅱ"}</button>}
+  </div>}
+</div>
+<script>
+  import "../../scripts/porcelain";
+</script>

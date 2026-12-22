@@ -1,5 +1,6 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import Porcelain from "../components/portfolio/Porcelain.astro";
 import WireArt from "../components/portfolio/WireArt.astro";
 import ExhibitScenes from "../components/portfolio/ExhibitScenes.astro";
 import { person } from "../data/person";
@@ -40,7 +41,7 @@ const jsonLd = {
           class="text-link"
           href="/studio">我也接小店的網站與預約系統 →</a>
       </div>
-    </div><div class="hero-art"><WireArt /></div><div class="hero-bottom">
+    </div><Porcelain forms="home" label="可以轉動、彩繪與拉坯的青花瓷罐。方向鍵旋轉，Home 鍵回正。" tools class="hero-vessel" /><div class="hero-bottom">
       <span>把 AI、Web 與自動化，做成能實際操作的系統。</span><a href="/studio"
         >網站設計與開發 / Studio ↗</a
       ><span>01 — INTRODUCTION</span>
@@ -67,7 +68,11 @@ const jsonLd = {
     </div>
   </section><a class="next-page" href="/projects"
     ><span>探索所有作品 <small>{String(projects.length).padStart(2, "0")} / SELECTED WORK</small></span><b>↗</b></a
-  ><section class="home-method">
+  ><a class="book-door" href="/book"
+    ><picture><source media="(prefers-color-scheme:dark)" srcset="/popup/city-night.webp" /><img src="/popup/city.webp" alt="" width="1500" height="1000" loading="lazy" /></picture><span class="book-door-text"
+      ><strong>翻開立體書版</strong><span>同樣的內容，做成一本會動的立體書。</span></span
+    ><b>↗</b></a
+  ><section class="home-method"><div class="hero-art"><WireArt /><p class="art-note">介於邏輯與想像之間。</p></div><div class="home-method-text">
     <span class="micro">BUILD · VERIFY · DELIVER</span><h2>
       讓工具加速。<br />讓驗證把關。
     </h2><p>
@@ -76,5 +81,5 @@ const jsonLd = {
     </p><a class="text-link" href="/about">關於楊凱捷與我的開發方式 ↗</a><a
       class="text-link"
       href="/ai">AI 入門筆記 ↗</a>
-  </section></PortfolioLayout
+  </div></section></PortfolioLayout
 >

@@ -28,5 +28,8 @@ assert.equal(resolve("/en/resume?lang=en", ["zh-TW"], "zh-Hant").preference, "en
 assert.equal(resolve("/en/resume", ["zh-TW"], "zh-Hant").redirected, null);
 assert.equal(resolve("/resume?ref=email#experience", ["en-US"], null, true).redirected, "/en/resume?ref=email#experience");
 assert.equal(resolve("/resume", [], "invalid").redirected, null);
+assert.equal(resolve("/book/resume", ["en-US"]).redirected, "/book/en/resume");
+assert.equal(resolve("/book/resume", ["zh-TW"]).redirected, null);
+assert.equal(resolve("/book/en/resume", ["zh-TW"], "zh-Hant").redirected, null);
 assert.equal(resolve("/about", ["en-US"]).redirected, null);
 console.log("PASS: resume language detection, explicit links, saved choices, blocked storage, and query/hash preservation.");

@@ -1,0 +1,171 @@
+/* 三版共用的功能性底層：重設、無障礙、互動示意的內部排版、履歷列印。外觀都在 theme.css。 */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+img{max-width:100%;height:auto;display:block}[hidden]{display:none!important}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+button,a,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}::selection{background:var(--accent);color:var(--paper)}
+.skip-link{position:fixed;top:-100px;left:15px;padding:12px;background:var(--paper);z-index:199}.skip-link:focus{top:10px}
+main{min-height:75vh}
+.wire-art{width:100%;display:block}
+/* 互動示意 */
+.scene{width:100%;display:grid;place-items:center;animation:sceneIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes sceneIn{from{opacity:0;transform:translateY(18px)}}
+.chat-ui,.terminal-ui,.board-ui{width:100%;max-width:420px;background:var(--ui);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:var(--ui-r,10px);overflow:hidden;text-align:left;font-size:14px;line-height:1.6}
+.board-ui{max-width:320px;padding:18px}
+.windowbar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--ui-line);font-size:12px;color:var(--ui-mute)}
+.chat-message{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 16px 0}.chat-message b{font-weight:600}.chat-message b small{color:var(--ui-mute);font-weight:400;margin-left:6px}
+.avatar{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:14px}.student{background:var(--ui-soft)}.bot{background:var(--accent);color:var(--paper)}
+.math-paper,.math-answer{margin-top:8px;padding:10px 14px;border:1px solid var(--ui-line);border-radius:6px;font:20px/1.4 Georgia,serif}.math-paper>span{display:block;font:12px var(--font-sans);color:var(--ui-mute);margin-top:4px}
+.math-answer{display:flex;justify-content:space-between;background:var(--ui-soft);border-color:transparent}.chat-message p{color:var(--ui-mute);font-size:13px;line-height:1.7;margin-top:2px}
+.chat-follow{margin:16px;border:1px solid var(--ui-line);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;color:var(--ui-mute);font-size:13px}.chat-caption{display:block;text-align:center;font-size:11px;color:var(--ui-mute);padding:0 10px 14px}
+.terminal-code{padding:20px;font:13px/1.6 ui-monospace,monospace}.terminal-code p{color:inherit;font:inherit;margin:0 0 8px}.terminal-code i{font-style:normal;color:var(--accent)}.terminal-code .dim{color:var(--ui-mute);font-size:12px;margin-bottom:16px}
+.terminal-stage{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--ui-line)}.terminal-stage small{margin-left:auto;font-size:11px;color:var(--ui-mute)}.terminal-check{color:var(--accent)}
+.terminal-output{display:flex;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--ui-line);padding-top:14px;font-size:12px}.terminal-status{padding:10px 16px;font-size:11px;border-top:1px solid var(--ui-line);color:var(--ui-mute);display:flex;justify-content:space-between}
+.board-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.board-heading strong{font-size:28px;font-weight:600;letter-spacing:-.03em}.board-heading strong>span{font-size:12px;font-weight:400;letter-spacing:0}.sample-chip{font-size:12px;color:var(--ui-mute)}
+.board-grid{background:var(--ui-line);padding:7px;border-radius:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.board-grid>span{aspect-ratio:1;border-radius:5px;background:color-mix(in srgb,var(--ui) 55%,transparent);display:grid;place-items:center;font-size:24px;font-weight:600;transition:background .25s;--k:0%}
+.board-grid>span[data-value="2"]{--k:8%}.board-grid>span[data-value="4"]{--k:20%}.board-grid>span[data-value="8"]{--k:42%}.board-grid>span[data-value="16"]{--k:62%}.board-grid>span[data-value="32"]{--k:80%}.board-grid>span[data-value="64"],.board-grid>span[data-value="128"],.board-grid>span[data-value="256"]{--k:100%}
+.board-grid>span:not([data-value="0"]){background:color-mix(in srgb,var(--accent) var(--k),var(--ui))}
+.board-grid>span:is([data-value="16"],[data-value="32"],[data-value="64"],[data-value="128"],[data-value="256"]){color:var(--paper)}
+.board-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;font-size:11px;color:var(--ui-mute)}.board-step{border:1px solid currentColor;color:var(--ui-ink);font-size:13px;padding:9px 12px;border-radius:7px}.board-step:hover{background:var(--ui-soft)}.board-help{font-size:12px;color:var(--ui-mute);margin-top:10px}
+.exhibit-select button{min-height:48px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+/* 履歷列印：沿用原本的 A4 版面 */
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+  html,
+  body.portfolio {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10pt;
+    --ink: #111;
+    --muted: #444;
+    --accent: #333;
+    --line: #ccc;
+    --paper: #fff;
+    --panel: #fff;
+    padding: 0 !important;
+  }
+  body.portfolio > .site-header,
+  body.portfolio > .site-footer,
+  .porcelain, .frost, .popup, .deco, .motion-toggle,
+  .skip-link,
+  .resume-index,
+  .resume-actions,
+  .resume-languages,
+  #print-resume {
+    display: none !important;
+  }
+  .resume {
+    max-width: none;
+    padding: 0;
+    line-height: 1.5;
+    font-size: 10pt;
+  }
+  .resume-hero {
+    padding: 0 0 16pt;
+  }
+  .resume h1 {
+    font-size: 30pt;
+    line-height: 1.1;
+    margin: 10pt 0;
+  }
+  .resume h1 span {
+    color: #111;
+  }
+  .resume-disciplines {
+    font-size: 12pt;
+    margin: 12pt 0;
+  }
+  .resume-intro {
+    font-size: 10pt;
+    line-height: 1.7;
+    max-width: none;
+  }
+  .resume-status {
+    margin-top: 12pt;
+  }
+  .resume-open {
+    max-width: none;
+  }
+  .resume-layout {
+    display: block;
+  }
+  .resume-content {
+    font-size: 10pt;
+  }
+  .resume-content section {
+    padding: 18pt 0;
+  }
+  .resume h2 {
+    font-size: 18pt;
+    margin-bottom: 14pt;
+  }
+  .resume h3 {
+    font-size: 12pt;
+    margin: 10pt 0 6pt;
+  }
+  .resume-eyebrow {
+    font-size: 8pt;
+    margin-bottom: 8pt;
+  }
+  .resume-meta,
+  .resume-tech,
+  .resume-links dt {
+    font-size: 9pt;
+  }
+  .resume-company {
+    font-size: 11pt;
+  }
+  .resume p {
+    margin-bottom: 8pt;
+  }
+  .resume ul {
+    margin: 8pt 0 12pt;
+  }
+  .resume li {
+    margin: 3pt 0;
+  }
+  .resume-entry + .resume-entry {
+    margin-top: 14pt;
+    padding-top: 10pt;
+  }
+  .resume-pair,
+  .resume-skills {
+    display: block;
+  }
+  .resume-workflow {
+    columns: 1;
+  }
+  .resume a {
+    color: #111;
+    text-decoration: none;
+  }
+  .resume h2,
+  .resume h3,
+  .resume h4,
+  .resume-eyebrow,
+  .resume-meta {
+    break-after: avoid;
+  }
+  .resume p {
+    orphans: 3;
+    widows: 3;
+  }
+  .resume-links > div {
+    grid-template-columns: 70pt 1fr;
+    gap: 10pt;
+    break-inside: avoid;
+  }
+  .resume blockquote {
+    font-size: 9pt;
+  }
+}

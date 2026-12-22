@@ -2,7 +2,6 @@
 import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
 import { resumeCopy, type ResumeLanguage } from "../../data/resume";
 import languageScript from "../../scripts/resume-language.js?raw";
-import "../../styles/resume.css";
 interface Props { lang: ResumeLanguage }
 const { lang } = Astro.props;
 const c = resumeCopy[lang];

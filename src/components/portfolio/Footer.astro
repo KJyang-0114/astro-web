@@ -1,5 +1,8 @@
 ---
 const { studio = false, english = false } = Astro.props;
+// 同一頁的立體書版。404 沒有對應的頁面，帶到書的首頁。
+const here = Astro.url.pathname.replace(/\/$/, "");
+const book = here.startsWith("/404") ? "/book" : `/book${here}`;
 const links = studio
   ? english
     ? [
@@ -24,7 +27,7 @@ const links = studio
   : english ? [
       ["Projects", "/projects"], ["About", "/about"], ["Resume", "/en/resume"],
       ["Now", "/now"], ["Play", "/play"], ["AI Notes", "/ai"],
-      ["Studio", "/studio"], ["Contact", "/contact"],
+      ["Studio", "/studio"], ["Contact", "/contact"], ["Pop-up book", book],
       ["Web Highlighter Pro", "/web-highlighter-pro/"],
       ["GitHub", "https://github.com/KJyang-0114"],
       ["Instagram", "https://www.instagram.com/imw1nt0r/"],
@@ -38,6 +41,7 @@ const links = studio
       ["AI 筆記", "/ai"],
       ["網站服務", "/studio"],
       ["聯絡", "/contact"],
+      ["立體書版", book],
       ["Web Highlighter Pro", "/web-highlighter-pro/"],
       ["GitHub", "https://github.com/KJyang-0114"],
       ["Instagram", "https://www.instagram.com/imw1nt0r/"],

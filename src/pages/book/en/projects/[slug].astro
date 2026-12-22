@@ -1,0 +1,19 @@
+---
+// 英文作品頁：只產生有 project.en 的作品（目前是 synk-atelier）。
+import PortfolioLayout from "../../../../book/layouts/BookLayout.astro";
+import ProjectStory from "../../../../book/components/ProjectStory.astro";
+import { projects } from "../../../../data/projects";
+export function getStaticPaths() {
+  return projects
+    .filter((project) => project.en && project.sections)
+    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const en = project.en!;
+---
+
+<PortfolioLayout
+  title={en.searchTitle}
+  description={en.metaDescription}
+  lang="en"
+><ProjectStory project={project} lang="en" /></PortfolioLayout>

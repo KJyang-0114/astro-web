@@ -1,12 +1,13 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import Porcelain from "../components/portfolio/Porcelain.astro";
 ---
 
 <PortfolioLayout
   noindex
   title="404 — 頁面不存在 | KJyang"
   description="這個頁面不存在。可以回到楊凱捷（KJyang）的首頁、作品集，或 KJyang Studio 的小店網站服務。"
-  ><section class="page-heading error-page">
+  ><section class="page-heading error-page"><Porcelain forms="missing" label="可以轉動的青花瓷器" class="page-vessel" />
     <span class="micro">PAGE NOT FOUND</span><h1>404<span>↗</span></h1><h2>
       這個連結沒有抵達。
     </h2><p>頁面可能已移動，或網址有誤。從這裡繼續。</p><div
@@ -27,7 +28,3 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
     </ul>
   </section></PortfolioLayout
 >
-<style>
-  .not-found-heading { margin-top: 56px; }
-  .not-found-links { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
-</style>

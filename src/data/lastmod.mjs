@@ -49,4 +49,5 @@ export const nonIndexablePatterns = [
   /^\/studio\/(?:en\/)?demo(?:\/|$)/,
   /^\/(?:secret-game|gomoku-game|question-bank)(?:\/|$)/,
   /^\/404(?:\/|$)/,
+  /^\/book(?:\/|$)/, // 立體書版：和青花版內容相同
 ];

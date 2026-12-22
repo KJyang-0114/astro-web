@@ -1,0 +1,68 @@
+---
+import "../../styles/base.css";
+import "../styles/theme.css";
+import { ClientRouter } from "astro:transitions";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import { stockFor } from "../data/stocks";
+interface Props {
+  title: string;
+  description: string;
+  lang?: "zh-Hant" | "en";
+  ogType?: "website" | "profile" | "article";
+}
+// 立體書版和青花版內容相同，所以整個 /book 都不進搜尋引擎；結構化資料、hreflang 只放在青花版。
+const { title, description, lang = "zh-Hant", ogType = "website" } = Astro.props;
+const ogImage = "https://kjyang0114.dev/og-portfolio.png";
+const ogImageAlt = "楊凱捷 KJyang：Human, then Code. AI、Web 與自動化作品。";
+// 每一頁用一種染色紙；作品頁各有自己的顏色。
+const parts = Astro.url.pathname.replace(/^\/book(?=\/|$)/, "").replace(/^\/en\//, "/").split("/").filter(Boolean);
+const stock = parts[0] === "projects" && parts[1] ? parts[1] : parts[0] ?? "home";
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", "https://kjyang0114.dev").href;
+---
+
+<!doctype html>
+<html lang={lang} data-stock={stock} transition:animate="none" style={`--stock:${stockFor(stock)}`}>
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    /><meta name="color-scheme" content="light dark" /><title>
+      {title}
+    </title><meta name="description" content={description} /><link rel="icon" href="/favicon-portfolio.svg" type="image/svg+xml" /><meta
+      property="og:type"
+      content={ogType}
+    /><meta property="og:locale" content={lang === "en" ? "en_US" : "zh_TW"} /><meta
+      property="og:site_name"
+      content="KJyang"
+    /><meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    /><meta property="og:url" content={canonical} /><meta
+      property="og:image"
+      content={ogImage}
+    /><meta property="og:image:type" content="image/png" /><meta name="robots" content="noindex,follow" /><meta
+      property="og:image:width"
+      content="1200"
+    /><meta property="og:image:height" content="630" /><meta
+      property="og:image:alt"
+      content={ogImageAlt}
+    /><meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={title}
+    /><meta name="twitter:description" content={description} /><meta
+      name="twitter:image"
+      content={ogImage}
+    /><meta name="twitter:image:alt" content={ogImageAlt} />
+    <!-- 換頁的動畫由立體書自己演；瀏覽器內建的過場會先凍住畫面拍快照，所以改走直接替換。 -->
+    <script is:inline>document.startViewTransition = undefined;</script>
+    <ClientRouter fallback="swap" />
+    <slot name="head" />
+    </head
+  ><body class="portfolio" id="top"
+    ><a class="skip-link" href="#main">{lang === "en" ? "Skip to content" : "跳到內容"}</a><Navigation english={lang === "en"} /><main
+      id="main"
+    >
+      <slot />
+    </main><Footer english={lang === "en"} /></body>
+</html>
